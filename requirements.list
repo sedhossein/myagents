@@ -5,7 +5,7 @@
 #
 # command  formula  needed by
 
-jq         jq       # albino hooks, skills_cli_repo_remove
+jq         jq       # albino hooks, skills_cli_repo_remove, agent-memory MCP registration
 node       node     # ponytail hooks, security-audit, and the Skills CLI
-uv         uv       # agent-memory MCP server
-rtk        rtk      # rtk hooks
+uv         uv       # agent-memory MCP server, graphify (installs the graphify command)
+rtk        rtk      # rtk hooks for every tool
