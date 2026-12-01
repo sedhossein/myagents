@@ -30,6 +30,31 @@ has_claude_code && claude_marketplace_plugin_remove ponytail ponytail
 has_codex && codex_marketplace_plugin_remove ponytail ponytail
 has_copilot_cli && copilot_marketplace_plugin_remove ponytail ponytail
 
+# The Copilot hook file, its state, and the JetBrains plugin's instructions block.
+if has_copilot; then
+  COPILOT_DIR="${COPILOT_HOME:-$HOME/.copilot}"
+  copilot_left=false
+  [ -f "$COPILOT_DIR/hooks/myagents-ponytail.json" ] && copilot_left=true
+  rm -f "$COPILOT_DIR/hooks/myagents-ponytail.json"
+  rm -rf "$COPILOT_DIR/plugin-data/ponytail"
+  copilot_failed=false
+  if has_copilot_jetbrains; then
+    if ! quietly instructions_block uninstall "$(copilot_jetbrains_dir)/global-copilot-instructions.md" ponytail; then
+      fail "Copilot" "Could not remove the ponytail rules from $(copilot_jetbrains_dir)."
+      copilot_failed=true
+    elif [ "$quiet_output" = "changed" ]; then
+      copilot_left=true
+    fi
+  fi
+  if [ "$copilot_failed" = false ]; then
+    if [ "$copilot_left" = true ]; then
+      ok "Copilot" "Hooks removed. Start a new Copilot chat to unload them."
+    else
+      ok "Copilot" "Hooks already removed."
+    fi
+  fi
+fi
+
 # Reported last to match the platform order of install.sh.
 case "$cleanup_result" in
   no-node) note "Cleanup" "node is not installed, so ponytail's settings and Cursor hooks were left in place. Install node and rerun to remove them." ;;

@@ -25,6 +25,7 @@ rtk_remove() {
 has_cursor && rtk_remove "Cursor" "Start a new chat" 'grep -q "rtk hook cursor" "$HOME/.cursor/hooks.json"' --agent cursor
 has_codex && rtk_remove "Codex" "Restart Codex" '[ -f "${CODEX_HOME:-$HOME/.codex}/RTK.md" ]' --codex
 has_copilot_cli && rtk_remove "Copilot" "Start a new Copilot chat" '[ -f "${COPILOT_HOME:-$HOME/.copilot}/hooks/rtk-rewrite.json" ]' --copilot
+has_opencode && rtk_remove "OpenCode" "Start a new session" '[ -f "$(opencode_dir)/plugins/rtk.ts" ]' --opencode
 has_claude_code && rtk_remove "Claude Code" "Restart open sessions" '[ -f "$HOME/.claude/RTK.md" ]'
 
 finish

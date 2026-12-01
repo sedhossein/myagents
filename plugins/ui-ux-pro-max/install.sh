@@ -7,6 +7,8 @@ set -euo pipefail
 # shellcheck source=../../scripts/install-lib.sh
 source "$MYAGENTS_DIR/scripts/install-lib.sh"
 
+ui_skills_skipped "Design skills" && finish
+
 REPO_URL="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git"
 
 # The README installs the CLI with `npm install -g ui-ux-pro-max-cli`; npx runs

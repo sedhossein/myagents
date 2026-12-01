@@ -48,9 +48,7 @@ context7
   ! Context7        Skipped: you are not signed in. Run 'npx ctx7 login', then rerun the installer to add it. An existing setup is left as it is.
 
 emil-skills
-  ✓ Claude Code     Installed. Restart open sessions to load it.
-  ✓ Cursor          Installed. Start a new chat to load it.
-  ✓ Codex           Installed. Restart Codex to load it.
+  ! Design skills   Skipped: design skills are optional. Rerun with MYAGENTS_UI_SKILLS=1 to install them.
 
 graphify
   ✓ Claude Code     Installed. Restart open sessions to load it.
@@ -74,9 +72,7 @@ security-audit
   ✓ Codex           Installed. Restart Codex to load it.
 
 ui-ux-pro-max
-  ✓ Claude Code     Installed. Restart open sessions to load it.
-  ✓ Cursor          Installed. Start a new chat to load it.
-  ✓ Codex           Installed. Restart Codex to load it.
+  ! Design skills   Skipped: design skills are optional. Rerun with MYAGENTS_UI_SKILLS=1 to install them.
 
 Summary
   ✓ agent-memory    Ready.
@@ -151,15 +147,17 @@ Context7 is optional. The installer adds it only when you are signed in to Conte
 
 [Emil Kowalski's skills](https://github.com/emilkowalski/skills) teach agents the small interface details they tend to get wrong: the right easing and duration for an animation, a soft shadow instead of a hard border, motion that does not drop frames. They draw on his work at Vercel and Linear. The set covers building, reviewing, and auditing animations (`animate`, `animate-expo`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `animation-performance`, `animation-vocabulary`), general design (`emil-design-eng`, `apple-design`, `mobile-native`, `break-ui`, `prototype`, `pick-ui-library`), Swift (`write-swift`), and his Sonner toast library (`ask-sonner`). They complement albino's `frontend-design` skill, which sets a visual direction, and ui-ux-pro-max, which supplies styles and palettes; these focus on motion and polish.
 
+The design skills are optional and off by default, so a rerun never turns them back on. To install them, run the installer with `MYAGENTS_UI_SKILLS=1` (this covers emil-skills, ui-ux-pro-max, and albino's `frontend-design` skill in the tools that read copied or linked skills).
+
 ### graphify
 
 [graphify](https://github.com/Graphify-Labs/graphify) by Graphify Labs is a third-party plugin that turns a project's code, docs, and configs into a knowledge graph an agent can query instead of grepping files: `graphify query`, `path`, `explain`, and `affected`. Code is parsed locally with no model, so a code-only graph is free and needs no API key. The installer installs the `graphify` command with `uv` when it is missing, then runs `graphify install` for each tool it finds, and adds a short rule that tells the agent when to use the graph. It also adds `graphify-out/` to your global git ignore, so a graph is never committed by accident.
 
-Each project has its own graph, in its own `graphify-out/` folder, and nothing is built until you ask. In a project, run `/graphify .` once (Codex: `$graphify .`), or `graphify extract . --code-only` for a code-only graph. After that the agent uses the graph for architecture and "what calls X" questions, and runs `graphify update .` after code changes. Cursor has no global rules file, so its agent picks the graph up from the skill. To make it reach for the graph in every project, put the rule in an `AGENTS.md` in a folder above your projects (Cursor reads parent folders), or run `graphify cursor install` inside a project. `graphify hook install` rebuilds it on every commit. The uninstaller keeps the `graphify` command and every `graphify-out/` folder.
+Each project has its own graph, in its own `graphify-out/` folder, and nothing is built until you ask. In a project, run `/graphify .` once (Codex: `$graphify .`), or `graphify extract . --code-only` for a code-only graph. The agent uses the graph only on demand: when you ask for it, or for a deep dive across many files. It does not load it for small tasks, and runs `graphify update .` after code changes in a project that already has a graph. Cursor has no global rules file, so its agent picks the graph up from the skill. To make it reach for the graph in every project, put the rule in an `AGENTS.md` in a folder above your projects (Cursor reads parent folders), or run `graphify cursor install` inside a project. `graphify hook install` rebuilds it on every commit. The uninstaller keeps the `graphify` command and every `graphify-out/` folder.
 
 ### ponytail
 
-[ponytail](https://github.com/DietrichGebert/ponytail) by Dietrich Gebert is a third-party plugin that pushes agents toward the shortest solution that works: YAGNI, standard library first, no abstractions nobody asked for.
+[ponytail](https://github.com/DietrichGebert/ponytail) by Dietrich Gebert is a third-party plugin that pushes agents toward the shortest solution that works: YAGNI, standard library first, no abstractions nobody asked for. Claude Code, Codex, and Cursor load it through hooks. Copilot CLI and the Copilot agent in JetBrains AI chat load it through a hook file in `~/.copilot/hooks`, and the Copilot plugin for JetBrains IDEs, which has no hooks, gets the ruleset as a block in its global instructions.
 
 ### rtk
 
@@ -186,7 +184,7 @@ It ships seven skills: `ui-ux-pro-max`, `design`, `design-system`, `ui-styling` 
 | agent-memory | ✓ | ✓ | ✓ after `/hooks` | ✓ |
 | albino | ✓ | ✓ | ✓ after `/hooks` | ✓ |
 | archify | ✓ | ✓ | ✓ | ✓ |
-| context7 | ✓ | ✓ | ✓ | ✓ |
+| context7 (when signed in) | ✓ | ✓ | ✓ | ✓ |
 | emil-skills | ✓ | ✓ | ✓ | ✓ |
 | graphify | ✓ | ✓ | ✓ | ✓ |
 | ponytail | ✓ | ✓ | ✓ after `/hooks` | ✓ |
@@ -195,6 +193,8 @@ It ships seven skills: `ui-ux-pro-max`, `design`, `design-system`, `ui-styling` 
 | ui-ux-pro-max | ✓ | ✓ | ✓ | ✓ |
 
 Copilot means Copilot CLI, the GitHub Copilot plugin for JetBrains IDEs, and the Copilot agent in JetBrains AI chat. Copilot CLI installs agent-memory, albino, and ponytail as plugins (skills, reviewer agents, and MCP servers; the other two tools load what it installs), and the Skills CLI plugins are linked into `~/.copilot/skills`. Albino's and agent-memory's rules are written into the Copilot instructions files, because JetBrains has no hooks. Copilot lists each skill once, so albino's keep their plain names (`/reviewcrew`). In JetBrains, turn on Settings > GitHub Copilot > Chat > Agent > Agent Skills (a preview feature) to use skills.
+
+OpenCode is set up too, when it is installed: albino's, agent-memory's, and ponytail's skills are linked into `~/.config/opencode/skills`, albino's reviewer agents are generated as OpenCode subagents, the agent-memory MCP server is registered in `opencode.jsonc`, the rules go into `~/.config/opencode/AGENTS.md`, and rtk's plugin is added.
 
 The Cursor agent in JetBrains AI chat does not load Cursor plugins, so albino's and agent-memory's skills, albino's reviewer agents, and the agent-memory MCP server are copied into `~/.cursor`. That agent reads no user-level rule files, so the albino and agent-memory rules and hooks do not apply there. Copies are refreshed on every install.
 

@@ -30,6 +30,42 @@ if has_cursor; then
   fi
 fi
 
+# The Copilot plugin lists the ponytail skill, but its hooks never deliver the ruleset in
+# Copilot CLI or in the Copilot agent of JetBrains AI chat. A hook file in ~/.copilot/hooks
+# does, in both, so the same two scripts run from the checkout. COPILOT_PLUGIN_DATA tells
+# ponytail it is running under Copilot, so it answers in Copilot's format. The Copilot
+# JetBrains plugin has no hooks, so it gets the ruleset as a marked block in its global
+# instructions instead, written at ponytail's default level.
+if has_copilot; then
+  COPILOT_DIR="${COPILOT_HOME:-$HOME/.copilot}"
+  copilot_ok=true
+  if ! quietly sync_checkout "$REPO_URL" "$CHECKOUT_DIR" || ! command -v node &>/dev/null; then
+    fail "Copilot" "Could not set up ponytail's hooks. Check that node is installed."
+    copilot_ok=false
+  else
+    if has_copilot_cli && ! quietly jq_set_file "$COPILOT_DIR/hooks/myagents-ponytail.json" \
+      '{version: 1, hooks: {
+         sessionStart: [{type: "command", bash: ("node \"" + $dir + "/hooks/ponytail-activate.js\" || exit 0"), env: {COPILOT_PLUGIN_DATA: $data}, timeoutSec: 15}],
+         userPromptSubmitted: [{type: "command", bash: ("node \"" + $dir + "/hooks/ponytail-mode-tracker.js\" || exit 0"), env: {COPILOT_PLUGIN_DATA: $data}, timeoutSec: 15}]}}' \
+      --arg dir "$CHECKOUT_DIR" --arg data "$COPILOT_DIR/plugin-data/ponytail"; then
+      fail "Copilot" "Could not write ponytail's hooks to $COPILOT_DIR/hooks."
+      copilot_ok=false
+    fi
+    if has_copilot_jetbrains; then
+      rules_file="$(mktemp)"
+      if ! node -e "process.stdout.write(require(process.argv[1]).getPonytailInstructions('full'))" "$CHECKOUT_DIR/hooks/ponytail-instructions.js" >"$rules_file" \
+        || ! quietly instructions_block install "$(copilot_jetbrains_dir)/global-copilot-instructions.md" ponytail "$rules_file"; then
+        fail "Copilot" "Could not write the ponytail rules to $(copilot_jetbrains_dir)."
+        copilot_ok=false
+      fi
+      rm -f "$rules_file"
+    fi
+  fi
+  if [ "$copilot_ok" = true ]; then
+    ok "Copilot" "Hooks added. Start a new Copilot chat to load them."
+  fi
+fi
+
 # OpenCode: ponytail's skills are linked from the checkout. Its hooks have no
 # OpenCode form, so the skill's own description triggers it.
 if has_opencode; then

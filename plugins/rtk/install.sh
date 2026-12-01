@@ -23,5 +23,6 @@ has_claude_code && rtk_init "Claude Code" "Restart open sessions"
 has_cursor && rtk_init "Cursor" "Start a new chat" --agent cursor
 has_codex && rtk_init "Codex" "Restart Codex" --codex
 has_copilot_cli && rtk_init "Copilot" "Start a new Copilot chat" --copilot
+has_opencode && rtk_init "OpenCode" "Start a new session" --opencode
 
 finish

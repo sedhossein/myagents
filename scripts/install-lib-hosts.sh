@@ -13,6 +13,17 @@ copilot_skills_dir() { echo "${COPILOT_HOME:-$HOME/.copilot}/skills"; }
 opencode_dir() { echo "${XDG_CONFIG_HOME:-$HOME/.config}/opencode"; }
 has_opencode() { command -v opencode &>/dev/null || [ -d "$(opencode_dir)" ]; }
 
+# The design and UI skills are optional and off by default, so a rerun never turns them
+# back on. Set MYAGENTS_UI_SKILLS=1 when running the installer to install them.
+ui_skills_enabled() { [ "${MYAGENTS_UI_SKILLS:-}" = "1" ]; }
+
+# Used by the plugins that are only design skills. Prints the "Skipped" line and returns
+# 0 when they are off, so the caller can finish.
+ui_skills_skipped() {
+  ui_skills_enabled && return 1
+  note "$1" "Skipped: design skills are optional. Rerun with MYAGENTS_UI_SKILLS=1 to install them."
+}
+
 # Rewrites a JSON file with a jq filter (extra arguments go to jq), creating it
 # as {} first. Never leaves a half-written file behind.
 jq_set_file() {

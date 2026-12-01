@@ -7,6 +7,8 @@ set -euo pipefail
 # shellcheck source=../../scripts/install-lib.sh
 source "$MYAGENTS_DIR/scripts/install-lib.sh"
 
+ui_skills_skipped "Design skills" && finish
+
 skills_cli_repo https://github.com/emilkowalski/skills
 
 finish
