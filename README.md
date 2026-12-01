@@ -45,9 +45,7 @@ archify
   ✓ Codex           Installed. Restart Codex to load it.
 
 context7
-  ✓ Claude Code     Installed. Restart open sessions, then run /mcp once to sign in to Context7.
-  ✓ Cursor          Installed. Sign in to Context7 when Cursor asks, or from Cursor Settings > MCP.
-  ✓ Codex           Installed. Run 'codex mcp login context7' once to sign in.
+  ! Context7        Skipped: you are not signed in. Run 'npx ctx7 login', then rerun the installer to add it. An existing setup is left as it is.
 
 emil-skills
   ✓ Claude Code     Installed. Restart open sessions to load it.
@@ -147,7 +145,7 @@ When it delivers a diagram it may check for a newer release to show a reminder, 
 
 [Context7](https://github.com/upstash/context7) by Upstash gives agents current, version-specific documentation for libraries and frameworks, pulled from their source repositories, so they stop guessing at APIs that changed after their training data. It pairs with albino's `research-first` skill, which tells agents to check the docs before answering; Context7 is where they read them. Ask a library question and it resolves the library, then fetches the relevant docs.
 
-Sign in once per tool, so no API key is stored on disk: run `/mcp` in Claude Code, sign in when Cursor asks, or run `codex mcp login context7`.
+Context7 is optional. The installer adds it only when you are signed in to Context7: run `npx ctx7 login` (or set `CONTEXT7_API_KEY`) and rerun the installer. Without a login it prints "Skipped" and changes nothing, and a setup you already have is left as it is. After it is installed, sign in once per tool, so no API key is stored on disk: run `/mcp` in Claude Code, sign in when Cursor asks, or run `codex mcp login context7`.
 
 ### emil-skills
 

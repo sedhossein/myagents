@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Installs or updates Upstash's third-party Context7 (https://github.com/upstash/context7)
-# with its documented `ctx7 setup` command. Run by the root install.sh.
+# with its documented `ctx7 setup` command, but only for a user who is signed in to
+# Context7 (`ctx7 login`, or CONTEXT7_API_KEY set). Anyone else keeps it out of their
+# tools and their context. Run by the root install.sh.
 set -euo pipefail
 # shellcheck source=../../scripts/install-lib.sh
 source "$MYAGENTS_DIR/scripts/install-lib.sh"
@@ -9,6 +11,18 @@ source "$MYAGENTS_DIR/scripts/install-lib.sh"
 # server plus Context7's rule and skill, and the app runs the sign-in on first
 # use, so no API key is written to disk. A rerun reconfigures in place.
 ctx7() { CTX7_TELEMETRY_DISABLED=1 npx -y ctx7@latest "$@" </dev/null; }
+
+# `ctx7 whoami` exits 0 either way, so the signed-out message is what tells them apart.
+ctx7_signed_in() {
+  [ -n "${CONTEXT7_API_KEY:-}" ] && return 0
+  command -v npx &>/dev/null || return 1
+  ! ctx7 whoami 2>&1 | grep -qi "not logged in"
+}
+
+if ! ctx7_signed_in; then
+  note "Context7" "Skipped: you are not signed in. Run 'npx ctx7 login', then rerun the installer to add it. An existing setup is left as it is."
+  finish
+fi
 
 ctx7_install() {
   local label="$1" agent="$2" next="$3"
