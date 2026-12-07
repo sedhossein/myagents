@@ -2,22 +2,42 @@
 
 [![Build](https://github.com/RashadAnsari/myagents/actions/workflows/build.yml/badge.svg)](https://github.com/RashadAnsari/myagents/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Platforms](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Cursor%20%7C%20Codex%20%7C%20Copilot-555)
+![Platforms](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Cursor%20%7C%20Codex%20%7C%20Copilot%20%7C%20OpenCode-555)
 
-**One command to give every AI coding agent you use the same memory, reviewers, and working rules.**
+**One command sets up Claude Code, Cursor, and Codex the same way.**
 
-Coding agents start every session from zero. They forget what your team decided last week, skip the conventions in `AGENTS.md`, guess at library versions, and review code in one generic pass. myagents fixes that across Claude Code, Cursor, and Codex at once:
+Each coding agent keeps its plugins, skills, hooks, MCP servers, and rules in its own place and its own format. Set up one by hand and the others fall behind. Use two at once and they work by different rules.
 
-- **Memory that persists.** Agents look up project decisions and your preferences before they start, and save new ones when they finish. Memory follows the repository across clones and machines.
-- **14 specialist reviewers.** Security, performance, architecture, tests, accessibility, database, dead code, and more. Run all of them in parallel, pick one, or point them at a GitHub pull request.
-- **Rules that stay on.** Research before guessing, the simplest change that works, no filler in answers. Hooks load them at the start of every session and repeat them on every prompt, so they hold up in long conversations.
-- **One install, three tools.** The installer finds the tools you have and sets up each one the way that tool expects. Rerun it to update.
+myagents is one installer for all three. It finds the agents on your Mac, installs the same set of plugins into each one the way that agent expects, and keeps them in step every time you run it again.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/RashadAnsari/myagents/master/install.sh | bash
+```
+
+## What you get
+
+- **The same setup in every agent.** Skills, rules, hooks, and MCP servers land in Claude Code, Cursor, and Codex together, so switching tools changes nothing about how your agent works.
+- **Memory that carries over.** Agents look up project decisions and your preferences before they start, and save new ones when they finish. Memory follows the repository across clones and machines.
+- **Rules that stay on.** Research before guessing, the simplest change that works, answers without filler. Hooks load them at the start of every session and repeat them on every prompt, so they hold up in long conversations.
+- **Plugins picked for you.** Current library docs, design and animation skills, security audits, architecture diagrams, and more, each installed the way its author documents.
+- **Safe to rerun, clean to remove.** Every step can run any number of times. The uninstaller undoes every step on every agent and leaves your own settings alone.
+
+---
+
+## Contents
+
+- [Quick start](#quick-start)
+- [What gets installed](#what-gets-installed)
+- [How it fits together](#how-it-fits-together)
+- [Installing, updating, and uninstalling](#installing-updating-and-uninstalling)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
 ## Quick start
 
-On macOS, run this. It installs any missing tools it needs with Homebrew, and installs Homebrew first if you don't have it:
+On macOS, run the install command. It installs any missing tools it needs with Homebrew, and installs Homebrew first if you don't have it:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/RashadAnsari/myagents/master/install.sh | bash
@@ -25,184 +45,52 @@ curl -fsSL https://raw.githubusercontent.com/RashadAnsari/myagents/master/instal
 
 ```
 myagents
-  ✓ Download        Saved to ~/.myagents (version 65f708b).
-  ✓ Requirements    All installed.
-  ✓ Apps            Found Claude Code, Cursor, Codex.
-
-agent-memory
-  ✓ Claude Code     Installed. Restart open sessions to load it.
-  ✓ Cursor          Installed. Run 'Developer: Reload Window' to load it.
-  ✓ Codex           Installed. Restart Codex, then run /hooks once to trust its hooks.
+  ✓ Download             Saved to ~/.myagents (version 65f708b).
+  ✓ Requirements         All installed.
+  ✓ Apps                 Found Claude Code, Cursor, Codex.
 
 albino
-  ✓ Claude Code     Installed. Restart open sessions to load it.
-  ✓ Cursor          Installed. Run 'Developer: Reload Window' to load it.
-  ✓ Codex           Installed. Restart Codex, then run /hooks once to trust its hooks.
+  ✓ Claude Code          Installed. Restart open sessions to load it.
+  ✓ Cursor               Installed. Run 'Developer: Reload Window' to load it.
+  ✓ Codex                Installed. Restart Codex, then run /hooks once to trust its hooks.
 
-archify
-  ✓ Claude Code     Installed. Restart open sessions to load it.
-  ✓ Cursor          Installed. Start a new chat to load it.
-  ✓ Codex           Installed. Restart Codex to load it.
-
-context7
-  ! Context7        Skipped: you are not signed in. Run 'npx ctx7 login', then rerun the installer to add it. An existing setup is left as it is.
-
-emil-skills
-  ! Design skills   Skipped: design skills are optional. Rerun with MYAGENTS_UI_SKILLS=1 to install them.
-
-graphify
-  ✓ Claude Code     Installed. Restart open sessions to load it.
-  ✓ Cursor          Installed. Start a new chat to load it.
-  ✓ Codex           Installed. Restart Codex to load it.
-  ✓ Git             Ignores graphify-out/ in every repository (~/.config/git/ignore).
-
-ponytail
-  ✓ Claude Code     Installed. Restart open sessions to load it.
-  ✓ Codex           Installed. Restart Codex, then run /hooks once to trust its hooks.
-  ✓ Cursor          Installed. Start a new chat to load it.
-
-rtk
-  ✓ Claude Code     Installed. Restart open sessions to load it.
-  ✓ Cursor          Installed. Start a new chat to load it.
-  ✓ Codex           Installed. Restart Codex to load it.
-
-security-audit
-  ✓ Claude Code     Installed. Restart open sessions to load it.
-  ✓ Cursor          Installed. Start a new chat to load it.
-  ✓ Codex           Installed. Restart Codex to load it.
-
-ui-ux-pro-max
-  ! Design skills   Skipped: design skills are optional. Rerun with MYAGENTS_UI_SKILLS=1 to install them.
+...
 
 Summary
-  ✓ agent-memory    Ready.
-  ✓ albino          Ready.
-  ✓ archify         Ready.
-  ✓ context7        Ready.
-  ✓ emil-skills     Ready.
-  ✓ graphify        Ready.
-  ✓ ponytail        Ready.
-  ✓ rtk             Ready.
-  ✓ security-audit  Ready.
-  ✓ ui-ux-pro-max   Ready.
+  ✓ agent-memory         Ready.
+  ✓ albino               Ready.
+  ...
 ```
 
-Then try it in any project:
-
-```
-/reviewcrew                       # every reviewer in parallel, report in REVIEW_REPORT.md
-/audit security src/api           # one reviewer, one folder
-/pr-review https://github.com/org/repo/pull/42
-/remember we deploy from the release branch, never from master
-```
-
-To update, run the same install command again.
+Each line tells you the one thing to do next. To update, run the same command again.
 
 ---
 
-## Architecture
-
-![myagents architecture](docs/architecture.png)
-
-The diagram is generated with [archify](#archify) from [docs/architecture.json](docs/architecture.json). Run `make diagram` to render and export it again.
-
----
-
-## Contents
-
-- [Architecture](#architecture)
-- [Plugins](#plugins): [agent-memory](#agent-memory), [albino](#albino), [archify](#archify), [context7](#context7), [emil-skills](#emil-skills), [graphify](#graphify), [ponytail](#ponytail), [rtk](#rtk), [security-audit](#security-audit), [ui-ux-pro-max](#ui-ux-pro-max)
-- [Platform support](#platform-support)
-- [Installing, updating, and uninstalling](#installing-updating-and-uninstalling)
-- [Contributing](#contributing)
-- [License](#license)
-
----
-
-## Plugins
-
-### agent-memory
-
-[agent-memory](https://github.com/RashadAnsari/agent-memory) gives agents memory that persists across sessions. They look up project decisions and your preferences before they start, and save new ones when they finish, telling you each one in the chat. Project memory follows the repository across clones and machines; user memory applies to every project. It adds `/remember`, `/forget`, and `/enrich`, which mines recent pull requests for decisions and conventions. The albino reviewers and `/reviewcrew`, `/audit`, and `/pr-review` read from it before they review.
-
-Memory is stored in `~/.agent-memory/memory.sqlite`, and uninstalling keeps it.
+## What gets installed
 
 ### albino
 
-The main plugin: review agents, workflow skills such as `/reviewcrew`, `/pr-review`, and `/commit-pr`, always-on knowledge skills, session hooks, and rules. See the [albino README](plugins/albino/README.md) for the full list and how each piece works on Claude Code, Cursor, and Codex.
+The plugin built in this repository. It holds the working rules and the hooks that keep them loaded, always-on skills such as `research-first` and `dev-conventions`, and everyday workflows such as `/commit` and `/commit-pr`, with code review on demand. See the [albino README](plugins/albino/README.md) for every piece and how it works on each agent.
 
-### archify
+### Third-party plugins
 
-[Archify](https://github.com/tt-a1i/archify) by tt-a1i turns a description, a repository, or pasted Mermaid into an interactive architecture, workflow, sequence, data-flow, or state diagram. The result is one self-contained HTML file with dark and light themes, node details, and path tracing, which you can open in any browser or send to someone, and export as PNG, SVG, or video. Ask for a diagram ("map this repository's runtime architecture", "show the checkout flow") and it activates on its own; for a repository, it can link each node to the source files behind it.
+myagents also installs plugins and skills from other repositories. See [docs/third-party-plugins.md](docs/third-party-plugins.md) for the list, what each one does, and what it needs.
 
-When it delivers a diagram it may check for a newer release to show a reminder, and never updates itself; set `ARCHIFY_UPDATE_CHECK_DISABLED=1` to turn that check off.
-
-### context7
-
-[Context7](https://github.com/upstash/context7) by Upstash gives agents current, version-specific documentation for libraries and frameworks, pulled from their source repositories, so they stop guessing at APIs that changed after their training data. It pairs with albino's `research-first` skill, which tells agents to check the docs before answering; Context7 is where they read them. Ask a library question and it resolves the library, then fetches the relevant docs.
-
-Context7 is optional. The installer adds it only when you are signed in to Context7: run `npx ctx7 login` (or set `CONTEXT7_API_KEY`) and rerun the installer. Without a login it prints "Skipped" and changes nothing, and a setup you already have is left as it is. After it is installed, sign in once per tool, so no API key is stored on disk: run `/mcp` in Claude Code, sign in when Cursor asks, or run `codex mcp login context7`.
-
-### emil-skills
-
-[Emil Kowalski's skills](https://github.com/emilkowalski/skills) teach agents the small interface details they tend to get wrong: the right easing and duration for an animation, a soft shadow instead of a hard border, motion that does not drop frames. They draw on his work at Vercel and Linear. The set covers building, reviewing, and auditing animations (`animate`, `animate-expo`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `animation-performance`, `animation-vocabulary`), general design (`emil-design-eng`, `apple-design`, `mobile-native`, `break-ui`, `prototype`, `pick-ui-library`), Swift (`write-swift`), and his Sonner toast library (`ask-sonner`). They complement albino's `frontend-design` skill, which sets a visual direction, and ui-ux-pro-max, which supplies styles and palettes; these focus on motion and polish.
-
-The design skills are optional and off by default, so a rerun never turns them back on. To install them, run the installer with `MYAGENTS_UI_SKILLS=1` (this covers emil-skills, ui-ux-pro-max, and albino's `frontend-design` skill in the tools that read copied or linked skills).
-
-### graphify
-
-[graphify](https://github.com/Graphify-Labs/graphify) by Graphify Labs is a third-party plugin that turns a project's code, docs, and configs into a knowledge graph an agent can query instead of grepping files: `graphify query`, `path`, `explain`, and `affected`. Code is parsed locally with no model, so a code-only graph is free and needs no API key. The installer installs the `graphify` command with `uv` when it is missing, then runs `graphify install` for each tool it finds, and adds a short rule that tells the agent when to use the graph. It also adds `graphify-out/` to your global git ignore, so a graph is never committed by accident.
-
-Each project has its own graph, in its own `graphify-out/` folder, and nothing is built until you ask. In a project, run `/graphify .` once (Codex: `$graphify .`), or `graphify extract . --code-only` for a code-only graph. The agent uses the graph only on demand: when you ask for it, or for a deep dive across many files. It does not load it for small tasks, and runs `graphify update .` after code changes in a project that already has a graph. Cursor has no global rules file, so its agent picks the graph up from the skill. To make it reach for the graph in every project, put the rule in an `AGENTS.md` in a folder above your projects (Cursor reads parent folders), or run `graphify cursor install` inside a project. `graphify hook install` rebuilds it on every commit. The uninstaller keeps the `graphify` command and every `graphify-out/` folder.
-
-### ponytail
-
-[ponytail](https://github.com/DietrichGebert/ponytail) by Dietrich Gebert is a third-party plugin that pushes agents toward the shortest solution that works: YAGNI, standard library first, no abstractions nobody asked for. Claude Code, Codex, and Cursor load it through hooks. Copilot CLI and the Copilot agent in JetBrains AI chat load it through a hook file in `~/.copilot/hooks`, and the Copilot plugin for JetBrains IDEs, which has no hooks, gets the ruleset as a block in its global instructions.
-
-### rtk
-
-[rtk](https://github.com/rtk-ai/rtk) is a command-line proxy that condenses the output of commands such as `git`, `ls`, `grep`, test runners, and `docker` before it reaches the model, which saves tokens. The installer installs it with Homebrew when it is missing, then runs `rtk init` for each tool it finds: a hook that rewrites shell commands, plus a short note telling the agent the output is condensed. Run `rtk gain` to see what it saved, and `rtk bypass <cmd>` when you need a command's raw output.
-
-### security-audit
-
-[security-audit](https://github.com/cloudflare/security-audit-skill) by Cloudflare is the skill that seeded Cloudflare's vulnerability discovery harness. Ask for a security audit and it runs isolated agents through reconnaissance, coverage-led hunting, and validation, where a fresh agent tries to disprove every finding, then writes a report with confirmed findings and open leads. Reports default to `~/security-audit-skill/<repo-name>/`. It complements albino's `security-reviewer`, which gives a quicker single-pass review.
-
-Building or running the audited code needs an OS-level sandbox; without one, the skill reports those leads as unconfirmed instead of executing the target.
-
-### ui-ux-pro-max
-
-[UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) by nextlevelbuilder gives agents a searchable local design database: 79 styles, 192 product palettes, 74 font pairings, 119 UX guidelines, 25 chart types, and guidance for 22 stacks, from React and SwiftUI to Flutter and Tailwind. It activates on its own when you build, review, or fix an interface, and can generate a design system for your product. It overlaps with albino's `frontend-design` skill, which sets a visual direction; this one supplies the concrete styles, palettes, and stack rules.
-
-It ships seven skills: `ui-ux-pro-max`, `design`, `design-system`, `ui-styling` (shadcn/ui and Tailwind), `brand`, `banner-design`, and `slides`.
+Every plugin works in Claude Code, Cursor, and Codex, and the installer also sets up GitHub Copilot and OpenCode when they are installed (see [Copilot and OpenCode](docs/third-party-plugins.md#copilot-and-opencode)). Design skills and Context7 are optional: design skills install only with `MYAGENTS_UI_SKILLS=1`, and Context7 only when you are signed in. In Codex, plugins with hooks (agent-memory, albino, ponytail) start working after you run `/hooks` once to trust them.
 
 ---
 
-## Platform support
+## How it fits together
 
-| | Claude Code | Cursor | Codex | Copilot |
-|---|:---:|:---:|:---:|:---:|
-| agent-memory | ✓ | ✓ | ✓ after `/hooks` | ✓ |
-| albino | ✓ | ✓ | ✓ after `/hooks` | ✓ |
-| archify | ✓ | ✓ | ✓ | ✓ |
-| context7 (when signed in) | ✓ | ✓ | ✓ | ✓ |
-| emil-skills | ✓ | ✓ | ✓ | ✓ |
-| graphify | ✓ | ✓ | ✓ | ✓ |
-| ponytail | ✓ | ✓ | ✓ after `/hooks` | ✓ |
-| rtk | ✓ | ✓ | ✓ | ✓ |
-| security-audit | ✓ | ✓ | ✓ | ✓ |
-| ui-ux-pro-max | ✓ | ✓ | ✓ | ✓ |
+![myagents architecture](docs/architecture.png)
 
-Copilot means Copilot CLI, the GitHub Copilot plugin for JetBrains IDEs, and the Copilot agent in JetBrains AI chat. Copilot CLI installs agent-memory, albino, and ponytail as plugins (skills, reviewer agents, and MCP servers; the other two tools load what it installs), and the Skills CLI plugins are linked into `~/.copilot/skills`. Albino's and agent-memory's rules are written into the Copilot instructions files, because JetBrains has no hooks. Copilot lists each skill once, so albino's keep their plain names (`/reviewcrew`). In JetBrains, turn on Settings > GitHub Copilot > Chat > Agent > Agent Skills (a preview feature) to use skills.
-
-OpenCode is set up too, when it is installed: albino's, agent-memory's, and ponytail's skills are linked into `~/.config/opencode/skills`, albino's reviewer agents are generated as OpenCode subagents, the agent-memory MCP server is registered in `opencode.jsonc`, the rules go into `~/.config/opencode/AGENTS.md`, and rtk's plugin is added.
-
-The Cursor agent in JetBrains AI chat does not load Cursor plugins, so albino's and agent-memory's skills, albino's reviewer agents, and the agent-memory MCP server are copied into `~/.cursor`. That agent reads no user-level rule files, so the albino and agent-memory rules and hooks do not apply there. Copies are refreshed on every install.
+The diagram is generated with [archify](docs/third-party-plugins.md#archify) from [docs/architecture.json](docs/architecture.json). Run `make diagram` to render and export it again.
 
 ---
 
 ## Installing, updating, and uninstalling
 
-**Installing.** Run the command from [Quick start](#quick-start). The installer downloads this repository to `~/.myagents`, installs any missing tools from [`requirements.list`](requirements.list) with Homebrew (installing Homebrew first if needed, which may ask for your password), then sets up every plugin in each of Claude Code, Cursor, Codex, and Copilot that it finds. Tools you already have are left alone. `git` and `python3` come with the Xcode Command Line Tools (`xcode-select --install`).
+**Installing.** The installer downloads this repository to `~/.myagents`, installs any missing tools from [`requirements.list`](requirements.list) with Homebrew (installing Homebrew first if needed, which may ask for your password), then sets up every plugin in each of Claude Code, Cursor, and Codex that it finds. Tools you already have are left alone. `git` and `python3` come with the Xcode Command Line Tools (`xcode-select --install`).
 
 Each line of the output says what to do next, such as restarting a tool, signing in to Context7, or running `/hooks` once in Codex to trust the hooks.
 
