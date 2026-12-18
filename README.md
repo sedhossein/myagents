@@ -1,6 +1,6 @@
 # myagents
 
-[![Build](https://github.com/RashadAnsari/myagents/actions/workflows/build.yml/badge.svg)](https://github.com/RashadAnsari/myagents/actions/workflows/build.yml)
+[![Build](https://github.com/sedhossein/myagents/actions/workflows/build.yml/badge.svg)](https://github.com/sedhossein/myagents/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platforms](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Cursor%20%7C%20Codex%20%7C%20Copilot%20%7C%20OpenCode-555)
 
@@ -11,7 +11,7 @@ Each coding agent keeps its plugins, skills, hooks, MCP servers, and rules in it
 myagents is one installer for all three. It finds the agents on your Mac, installs the same set of plugins into each one the way that agent expects, and keeps them in step every time you run it again.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/RashadAnsari/myagents/master/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sedhossein/myagents/master/install.sh | bash
 ```
 
 ## What you get
@@ -40,7 +40,7 @@ curl -fsSL https://raw.githubusercontent.com/RashadAnsari/myagents/master/instal
 On macOS, run the install command. It installs any missing tools it needs with Homebrew, and installs Homebrew first if you don't have it:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/RashadAnsari/myagents/master/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sedhossein/myagents/master/install.sh | bash
 ```
 
 ```
@@ -99,7 +99,7 @@ Each line of the output says what to do next, such as restarting a tool, signing
 **Uninstalling.** This undoes every install step on every tool, including settings, hooks, and MCP servers, then deletes `~/.myagents`. Your own settings, hooks, skills, agents, and rules are left alone, including the text in `~/.codex/AGENTS.md` outside the albino block, and so is your memory in `~/.agent-memory`. Homebrew and the tools from `requirements.list` stay installed, since other software may use them; remove them with `brew uninstall` if you no longer need them.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/RashadAnsari/myagents/master/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sedhossein/myagents/master/uninstall.sh | bash
 ```
 
 Rerunning the uninstaller is safe: steps with nothing left to undo report "Already removed." If a step fails, `~/.myagents` is kept so you can fix the problem and rerun.
@@ -114,4 +114,4 @@ Repository rules for contributors and agents, including how to add a plugin, are
 
 ## License
 
-[MIT](LICENSE) © Rashad Ansari
+[MIT](LICENSE) © Rashad Ansari. Forked from [RashadAnsari/myagents](https://github.com/RashadAnsari/myagents) and maintained by [sedhossein](https://github.com/sedhossein).

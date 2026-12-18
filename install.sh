@@ -2,7 +2,7 @@
 # Installs or updates every plugin in myagents. Safe to rerun at any time.
 set -euo pipefail
 
-REPO_URL="${MYAGENTS_REPO_URL:-https://github.com/RashadAnsari/myagents}"
+REPO_URL="${MYAGENTS_REPO_URL:-https://github.com/sedhossein/myagents}"
 export MYAGENTS_DIR="$HOME/.myagents"
 export MYAGENTS_MARKETPLACE="myagents"
 
