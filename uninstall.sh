@@ -39,7 +39,7 @@ for dir in "$MYAGENTS_DIR"/plugins/*/; do
   if [ ! -f "$dir/uninstall.sh" ]; then
     fail "Uninstall" "This plugin has no uninstall script, so it was left installed."
     failed+=("$name")
-  elif bash "$dir/uninstall.sh"; then
+  elif bash "$dir/uninstall.sh" </dev/null; then
     removed+=("$name")
   else
     failed+=("$name")

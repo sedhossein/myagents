@@ -93,7 +93,8 @@ for script in "$MYAGENTS_DIR"/plugins/*/install.sh; do
   [ -f "$script" ] || continue
   name="$(basename "$(dirname "$script")")"
   section "$name"
-  if bash "$script"; then
+  # stdin is /dev/null so that a plugin command cannot consume the rest of this script when it is piped in with curl.
+  if bash "$script" </dev/null; then
     installed+=("$name")
   else
     failed+=("$name")
